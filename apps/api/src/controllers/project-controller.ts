@@ -35,8 +35,11 @@ export const getProject = async (req: Request, res: Response) => {
     : respond(res, 404, 'Project not found');
 };
 export const updateProject = async (req: Request, res: Response) => {
-  const project = await ProjectModel.findOneAndUpdate(
-    { _id: req.params.projectId, owner: req.user!.id },
+  const isOwner = await ProjectModel.exists({ _id: req.params.projectId, owner: req.user!.id });
+  if (!isOwner && req.user!.role !== 'admin')
+    return respond(res, 403, 'Only project owners can modify the project');
+  const project = await ProjectModel.findByIdAndUpdate(
+    req.params.projectId,
     projectSchema.partial().parse(req.body),
     { new: true, runValidators: true },
   );
@@ -46,16 +49,19 @@ export const updateProject = async (req: Request, res: Response) => {
     : respond(res, 404, 'Project not found');
 };
 export const deleteProject = async (req: Request, res: Response) => {
-  const project = await ProjectModel.findOneAndDelete({
-    _id: req.params.projectId,
-    owner: req.user!.id,
-  });
+  const isOwner = await ProjectModel.exists({ _id: req.params.projectId, owner: req.user!.id });
+  if (!isOwner && req.user!.role !== 'admin')
+    return respond(res, 403, 'Only project owners can delete the project');
+  const project = await ProjectModel.findByIdAndDelete(req.params.projectId);
   if (project) await recordActivity(req.user!.id, 'project.deleted', { project: project.id });
   return project ? respond(res, 200, 'Project deleted') : respond(res, 404, 'Project not found');
 };
 export const archiveProject = async (req: Request, res: Response) => {
-  const project = await ProjectModel.findOneAndUpdate(
-    { _id: req.params.projectId, owner: req.user!.id },
+  const isOwner = await ProjectModel.exists({ _id: req.params.projectId, owner: req.user!.id });
+  if (!isOwner && req.user!.role !== 'admin')
+    return respond(res, 403, 'Only project owners can archive the project');
+  const project = await ProjectModel.findByIdAndUpdate(
+    req.params.projectId,
     { archivedAt: new Date() },
     { new: true },
   );

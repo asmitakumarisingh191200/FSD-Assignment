@@ -9,8 +9,6 @@ const availableProject = (projectId: string, userId: string) =>
   ProjectModel.exists({ _id: projectId, $or: [{ owner: userId }, { members: userId }] });
 export const listTasks = async (req: Request, res: Response) => {
   const projectId = String(req.params.projectId);
-  if (!(await availableProject(projectId, req.user!.id)))
-    return respond(res, 404, 'Project not found');
   const { status, assignee } = req.query;
   const filter: Record<string, unknown> = { project: projectId };
   if (typeof status === 'string') filter.status = status;
@@ -26,8 +24,6 @@ export const listTasks = async (req: Request, res: Response) => {
 };
 export const createTask = async (req: Request, res: Response) => {
   const projectId = String(req.params.projectId);
-  if (!(await availableProject(projectId, req.user!.id)))
-    return respond(res, 404, 'Project not found');
   const values = taskSchema.parse(req.body);
   const task = await TaskModel.create({ ...values, project: projectId, createdBy: req.user!.id });
   await recordActivity(req.user!.id, 'task.created', { project: projectId, task: task.id });
@@ -48,7 +44,7 @@ export const getTask = async (req: Request, res: Response) => {
   return task ? respond(res, 200, 'Task retrieved', task) : respond(res, 404, 'Task not found');
 };
 export const updateTask = async (req: Request, res: Response) => {
-  const values = req.body as Record<string, unknown>;
+  const values = taskSchema.partial().parse(req.body);
   const task = await TaskModel.findByIdAndUpdate(req.params.taskId, values, {
     new: true,
     runValidators: true,

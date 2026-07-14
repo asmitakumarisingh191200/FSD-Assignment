@@ -27,14 +27,14 @@ You are expected to use Git throughout the assignment. Commit your work incremen
 
 Demonstrate sound engineering judgment across:
 
-* Debugging and problem isolation
-* Problem solving and trade-off decisions
-* Safe and effective AI-assisted development
-* Code quality and test design
-* Application security
-* Performance and data access
-* Deployment and operational readiness
-* Clear technical documentation
+- Debugging and problem isolation
+- Problem solving and trade-off decisions
+- Safe and effective AI-assisted development
+- Code quality and test design
+- Application security
+- Performance and data access
+- Deployment and operational readiness
+- Clear technical documentation
 
 ---
 
@@ -57,12 +57,12 @@ You may use any AI-assisted development tools (for example, Cursor, GitHub Copil
 
 ## Constraints
 
-* Do not replace the application with a different stack or rewrite major subsystems without evidence that it is necessary.
-* Do not remove features to hide a defect.
-* Do not weaken authentication, authorization, validation, logging, or security controls to make tests pass.
-* Do not modify the assessment instructions or reviewer materials.
-* Do not search for or rely on hidden solution material.
-* Keep commits small and explain the intent of each change.
+- Do not replace the application with a different stack or rewrite major subsystems without evidence that it is necessary.
+- Do not remove features to hide a defect.
+- Do not weaken authentication, authorization, validation, logging, or security controls to make tests pass.
+- Do not modify the assessment instructions or reviewer materials.
+- Do not search for or rely on hidden solution material.
+- Keep commits small and explain the intent of each change.
 
 ---
 
@@ -84,9 +84,9 @@ git bundle create bugforge.bundle --all
 
 Submit:
 
-* `bugforge.bundle`
-* `candidate-checklist.md`
-* `ai-usage-report-template.md`
+- `bugforge.bundle`
+- `candidate-checklist.md`
+- `ai-usage-report-template.md`
 
 ### Option 2: Project Archive
 
@@ -107,8 +107,8 @@ bugforge.zip
 
 Also include:
 
-* `candidate-checklist.md`
-* `ai-usage-report-template.md`
+- `candidate-checklist.md`
+- `ai-usage-report-template.md`
 
 ---
 
@@ -118,10 +118,10 @@ Your submission **must** preserve your complete Git history.
 
 The following submissions **will not be evaluated**:
 
-* Solutions submitted through a **public GitHub repository**.
-* Archives that **do not contain the `.git` directory**.
-* Git bundles that cannot be cloned successfully.
-* Submissions with no meaningful commit history or only a single final commit.
+- Solutions submitted through a **public GitHub repository**.
+- Archives that **do not contain the `.git` directory**.
+- Git bundles that cannot be cloned successfully.
+- Submissions with no meaningful commit history or only a single final commit.
 
 Your commit history is part of the assessment and will be reviewed to understand your engineering process.
 
@@ -131,11 +131,11 @@ Your commit history is part of the assessment and will be reviewed to understand
 
 Submit:
 
-* Source code with complete Git history
-* Source changes and tests
-* `candidate-checklist.md`
-* Completed `ai-usage-report-template.md` (or an explicit statement that no AI was used)
-* Commands and outcomes used to verify the work
+- Source code with complete Git history
+- Source changes and tests
+- `candidate-checklist.md`
+- Completed `ai-usage-report-template.md` (or an explicit statement that no AI was used)
+- Commands and outcomes used to verify the work
 
 Your report should include:
 
@@ -161,16 +161,16 @@ This assessment is intended to evaluate your individual engineering process.
 
 You may:
 
-* Use AI-assisted development tools (such as Cursor, GitHub Copilot, ChatGPT, Claude, Gemini, etc.).
-* Read official documentation, framework references, and public learning resources.
-* Discuss general programming concepts with others.
+- Use AI-assisted development tools (such as Cursor, GitHub Copilot, ChatGPT, Claude, Gemini, etc.).
+- Read official documentation, framework references, and public learning resources.
+- Discuss general programming concepts with others.
 
 You must not:
 
-* Share your solution, commits, or repository with another candidate.
-* Copy code or reports from another candidate.
-* Submit work that you cannot personally explain and justify.
-* Access or distribute hidden assessment materials or reviewer documentation.
+- Share your solution, commits, or repository with another candidate.
+- Copy code or reports from another candidate.
+- Submit work that you cannot personally explain and justify.
+- Access or distribute hidden assessment materials or reviewer documentation.
 
 Every submission may be reviewed for similarities in implementation, commit history, AI usage patterns, documentation, and engineering decisions. During follow-up discussions, you should be prepared to explain the reasoning behind any part of your submission.
 
